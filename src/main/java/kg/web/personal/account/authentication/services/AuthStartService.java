@@ -3,6 +3,8 @@ package kg.web.personal.account.authentication.services;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -47,6 +49,24 @@ public class AuthStartService {
 
         return null;
     }
+    private AuthStartResponse handleEmailOtpFlow(UserEntity user, String phone, UUID sessionId) {
+        acquireOtpSendCooldown(phone, OtpDeliveryChannel.EMAIL);
+        String email = user.getEmail();
+        this.authSessionService.createAuthSession(sessionId, user.getId(), AuthMethod.EMAIL_OTP, phone,
+                email, MaskingUtils.maskEmail(email), NextStep.OTP_SENT, null, null);
+        var emailResponse = this.emailService.sendOtpCodeToEmail(new AuthSendEmailRequest(sessionId, email), false);
+        return new AuthStartResponse(sessionId, NextStep.OTP_SENT,
+                List.of(AuthMethod.values()), emailResponse.maskedEmail(), emailResponse.lastOtpSentAt(),
+                emailResponse.cooldownSeconds());
+    }
 
+    private AuthStartResponse loginByPasswordWhenPhoneExists(UserEntity user, String phone, UUID sessionId) {
+        String email = user.getEmail();
+        String maskedEmail = MaskingUtils.maskEmail(email);
+        this.authSessionService.createAuthSession(sessionId, user.getId(), null, phone,
+                email, maskedEmail, NextStep.METHOD_SELECTION, Instant.now(), null);
+        return new AuthStartResponse(sessionId, NextStep.METHOD_SELECTION,
+                List.of(AuthMethod.values()), maskedEmail, null, null);
+    }
 
 }
