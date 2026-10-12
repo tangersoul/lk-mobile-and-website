@@ -26,15 +26,12 @@ public class AuthStartService {
     public AuthStartResponse start(AuthStartRequest request) {
         String phone = request.phoneNumber();
 
-        System.out.println("номер телефона: " + phone);
-
         Optional<UserEntity> userOptional = this.userService.findByPhoneNumber(phone);
 
         if (userOptional.isEmpty()) {
             return handleNewUser(phone);
         }
 
-        System.out.println("такой абонент уже есть ");
         return handleExistingUser(userOptional.get(), phone);
     }
 
