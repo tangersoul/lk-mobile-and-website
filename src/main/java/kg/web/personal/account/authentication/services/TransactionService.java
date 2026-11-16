@@ -1,7 +1,11 @@
 package kg.web.personal.account.authentication.services;
 
+import org.springframework.core.io.ByteArrayResource;
+
 import java.io.IOException;
 import java.io.StringWriter;
+import java.nio.charset.StandardCharsets;
+import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
@@ -45,5 +49,26 @@ public class TransactionService {
         }
         return writer.toString();
 
+    }
+
+    public TransactionExportResponse downloadReport(LocalDate startDate, LocalDate endDate, String language) {
+
+        TransactionsResponse transactions = getTransactions(startDate, endDate, language);
+
+        String csvFile = buildCsv(transactions.content());
+
+        String fileName = String.format(
+                "transactions_%s_%s.csv",
+                startDate,
+                endDate
+        );
+
+        ByteArrayResource resource =
+                new ByteArrayResource(
+                        ("\uFEFF" + csvFile)
+                                .getBytes(StandardCharsets.UTF_8)
+                );
+
+        return new TransactionExportResponse(fileName, resource);
     }
 }
