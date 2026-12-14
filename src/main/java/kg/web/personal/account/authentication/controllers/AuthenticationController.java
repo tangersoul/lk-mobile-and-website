@@ -18,7 +18,7 @@ public class AuthenticationController {
         return this.otpService.verifyOtp(request);
     }
 
-    @PostMapping("/currentTariffPlane")
+    @PostMapping("/currentTariffPlane2")
     public MethodSelectionResponse selectMethod(@RequestBody @Valid MethodSelectionRequest request) {
         return this.methodSelectionService.selectMethod(request);
     }
