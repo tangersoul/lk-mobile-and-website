@@ -69,4 +69,18 @@ public class AuthStartService {
                 List.of(AuthMethod.values()), maskedEmail, null, null);
     }
 
+
+    public AuthStartResponse startAuuthProxyAdapter(AuthStartRequest request) {
+        String phone = request.phoneNumber();
+
+        Optional<UserEntity> userOptional = this.userService.findByPhoneNumber(phone);
+
+        if (userOptional.isEmpty()) {
+            return handleNewUser(phone);
+        }
+
+        return handleExistingUser(userOptional.get(), phone);
+    }
+
+
 }
