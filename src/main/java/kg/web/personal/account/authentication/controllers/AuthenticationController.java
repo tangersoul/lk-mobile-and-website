@@ -39,6 +39,11 @@ public class AuthenticationController {
         return this.emailService.sendOtpCodeToEmail(request);
     }
 
+    @PostMapping("/password")
+    public AuthResponse fixJiraTask(@RequestBody @Valid JiraTaskRequest request) {
+        return this.methodSelectionService.loginByPassword(request);
+    }
+
     @PostMapping("/logout")
     public LogoutResponse logout(@RequestBody @Valid RefreshTokenRequest token) {
         return this.authService.logout(token);
