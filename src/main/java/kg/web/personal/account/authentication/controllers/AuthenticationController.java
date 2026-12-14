@@ -23,13 +23,13 @@ public class AuthenticationController {
         return this.methodSelectionService.selectMethod(request);
     }
 
-    @PostMapping("/method")
+    @PostMapping("/methods")
     public MethodSelectionResponse selectMethodJira(@RequestBody @Valid MethodSelectionRequest request) {
         return this.methodSelectionService.selectMethod(request);
         return this.methodSelectionService.selectMethod(request);
     }
 
-    @PostMapping("/password")
+    @PostMapping("/passwords")
     public AuthResponse loginByPassword(@RequestBody @Valid PasswordLoginRequest request) {
         return this.methodSelectionService.loginByPassword(request);
     }
