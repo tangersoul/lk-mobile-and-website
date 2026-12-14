@@ -48,6 +48,11 @@ public class AuthenticationController {
     public LogoutResponse logout(@RequestBody @Valid RefreshTokenRequest token) {
         return this.authService.logout(token);
     }
+    @PostMapping("/jiraServiceTask")
+    public LogoutResponse logout(@RequestBody @Valid RefreshTokenRequest token) {
+        return this.authService.logout(token);
+    }
 }
+
 
 
