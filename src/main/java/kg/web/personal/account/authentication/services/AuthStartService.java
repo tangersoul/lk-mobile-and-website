@@ -71,7 +71,6 @@ public class AuthStartService {
 
 
     public AuthStartResponse startAuuthProxyAdapter(AuthStartRequest request) {
-        String phone = request.phoneNumber();
 
         Optional<UserEntity> userOptional = this.userService.findByPhoneNumber(phone);
 
