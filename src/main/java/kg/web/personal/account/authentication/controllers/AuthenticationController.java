@@ -9,7 +9,6 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthenticationController {
 
-    private final EmailService emailService;
     private final MethodSelectionService methodSelectionService;
     private final OtpService otpService;
 
@@ -25,6 +24,7 @@ public class AuthenticationController {
 
     @PostMapping("/method")
     public MethodSelectionResponse selectMethodJira(@RequestBody @Valid MethodSelectionRequest request) {
+        return this.methodSelectionService.selectMethod(request);
         return this.methodSelectionService.selectMethod(request);
     }
 
