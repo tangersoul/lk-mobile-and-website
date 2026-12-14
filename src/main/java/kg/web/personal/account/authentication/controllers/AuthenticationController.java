@@ -9,6 +9,7 @@ import org.springframework.web.bind.annotation.RestController;
 @RequiredArgsConstructor
 public class AuthenticationController {
 
+    private final AuthenticationController service;
     private final MethodSelectionService methodSelectionService;
     private final OtpService otpService;
 
